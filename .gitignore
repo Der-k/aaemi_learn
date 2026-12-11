@@ -1,0 +1,24 @@
+# dependencies
+/node_modules
+
+# next.js
+/.next/
+/out/
+next-env.d.ts
+*.tsbuildinfo
+
+# env files (only the example is committed)
+.env*
+!.env.example
+
+# forms API secrets and logs (never commit)
+php-api/app/config.php
+php-api/app/logs/*.log
+php-api/app/cache/*.json
+php-api/app/cache/*.hash
+php-api/app/cache/*.tmp
+
+# misc
+.DS_Store
+Thumbs.db
+npm-debug.log*

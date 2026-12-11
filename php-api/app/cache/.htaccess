@@ -1,0 +1,2 @@
+# Cache must never be web-accessible.
+Require all denied

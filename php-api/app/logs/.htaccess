@@ -1,0 +1,2 @@
+# Logs must never be web-accessible (this folder should be outside public_html anyway).
+Require all denied

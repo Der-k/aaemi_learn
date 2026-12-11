@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#e3f0f9"/>
+<path d="M0 720 L448 324 L704 504 L960 360 L1280 576 L1280 720 Z" fill="#c3e2f4"/>
+<circle cx="998" cy="180" r="50" fill="#c3e2f4"/>
+<text x="50%" y="50%" text-anchor="middle" dominant-baseline="middle" font-family="system-ui,sans-serif" font-size="51" fill="#262262">Placeholder video</text>
+</svg>

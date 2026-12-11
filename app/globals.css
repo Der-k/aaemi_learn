@@ -1,0 +1,241 @@
+@import 'tailwindcss';
+
+/*
+ * AAEMI DESIGN TOKENS
+ * Colours come from the AAEMI logo. Change brand values here only; Tailwind
+ * turns each --color-* token into utilities (bg-primary, text-link, ...).
+ *
+ * Contrast notes (WCAG AA):
+ * - indigo, ink and muted text pass on white and on the tint.
+ * - sky and light-sky are too light for text on white: use them for
+ *   decoration, or for text/buttons on indigo only.
+ * - use `link` (#0C6AAB) rather than `ocean` for small text on light backgrounds.
+ */
+@theme {
+  /* Logo blues */
+  --color-indigo: #262262;
+  --color-indigo-deep: #1b1947;
+  --color-ocean: #0f75bc;
+  --color-sky: #25aae1;
+  --color-sky-light: #40c8f4;
+
+  /* Roles */
+  --color-primary: #262262;
+  --color-primary-hover: #1b1947;
+  --color-on-primary: #ffffff;
+  --color-accent: #0c6aab; /* small labels, category names */
+  --color-link: #0c6aab;
+  --color-surface: #ffffff;
+  --color-surface-muted: #eef6fb; /* pale blue tint from the logo's light sky */
+  --color-surface-dark: #262262;
+  --color-border: #d5e3ee;
+  --color-text: #22253f;
+  --color-muted: #4a4f72;
+  --color-focus: #0f75bc;
+  --color-danger: #b42318;
+  --color-success: #0f7a4f;
+
+  --font-sans: 'Archivo Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+
+  --radius-card: 0.375rem;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+      animation-delay: 0ms !important;
+    }
+  }
+
+  body {
+    background-color: var(--color-surface);
+    color: var(--color-text);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    font-stretch: 100%;
+  }
+
+  /* Headings: Archivo set slightly wide and heavy, echoing the logo's broad capitals. */
+  h1,
+  h2,
+  h3,
+  h4 {
+    color: var(--color-indigo);
+    font-weight: 750;
+    font-stretch: 110%;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+  h3,
+  h4 {
+    font-weight: 650;
+    font-stretch: 104%;
+    letter-spacing: 0;
+  }
+
+  /* Headings inside dark sections stay light. */
+  .on-dark h1,
+  .on-dark h2,
+  .on-dark h3,
+  .on-dark h4 {
+    color: #ffffff;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  /* Visible focus for keyboard users on every interactive element. */
+  :focus-visible {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+  .on-dark :focus-visible {
+    outline-color: var(--color-sky-light);
+  }
+
+  /* The main landmark receives focus from the skip link; no ring needed there. */
+  main:focus {
+    outline: none;
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+}
+
+@layer components {
+  .container-page {
+    margin-inline: auto;
+    width: 100%;
+    max-width: 74rem;
+    padding-inline: 1.25rem;
+  }
+  @media (min-width: 640px) {
+    .container-page {
+      padding-inline: 2rem;
+    }
+  }
+
+  /* Readable long-form text (bios, news, legal): ~70 characters per line. */
+  .prose-basic {
+    max-width: 68ch;
+  }
+  .prose-basic > * + * {
+    margin-top: 1em;
+  }
+  .prose-basic h2 {
+    margin-top: 1.75em;
+    font-size: 1.375rem;
+  }
+  .prose-basic ul {
+    list-style: disc;
+    padding-left: 1.25rem;
+  }
+
+  .link {
+    color: var(--color-link);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+  .link:hover {
+    text-decoration-thickness: 2px;
+  }
+  .on-dark .link {
+    color: var(--color-sky-light);
+  }
+
+  .field-input {
+    display: block;
+    width: 100%;
+    border: 1px solid #6b7394; /* 4.6:1 against white for non-text contrast */
+    border-radius: 0.25rem;
+    background: var(--color-surface);
+    min-height: 2.875rem;
+    padding: 0.625rem 0.75rem;
+    color: var(--color-text);
+  }
+  .field-input:hover {
+    border-color: var(--color-indigo);
+  }
+  .field-input[aria-invalid='true'] {
+    border-color: var(--color-danger);
+  }
+
+  /*
+   * Stepped rule: four blocks in the logo's blues, rising left to right like
+   * the logo's steps. Used under page titles.
+   */
+  .stepped-rule {
+    display: flex;
+    align-items: flex-end;
+    gap: 3px;
+    height: 10px;
+  }
+  .stepped-rule > span {
+    display: block;
+    width: 1.75rem;
+  }
+  .stepped-rule > span:nth-child(1) {
+    height: 4px;
+    background: var(--color-sky-light);
+  }
+  .stepped-rule > span:nth-child(2) {
+    height: 6px;
+    background: var(--color-sky);
+  }
+  .stepped-rule > span:nth-child(3) {
+    height: 8px;
+    background: var(--color-ocean);
+  }
+  .stepped-rule > span:nth-child(4) {
+    height: 10px;
+    background: var(--color-indigo);
+  }
+}
+
+/* Hero learning path: bars grow in once on page load (disabled for reduced motion above). */
+@keyframes path-grow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes path-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.path-bar {
+  transform-origin: left center;
+  animation: path-grow 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.path-fade {
+  animation: path-fade 500ms ease-out both;
+}
+
+/* On indigo, the top step turns white so all four steps stay visible. */
+.on-dark .stepped-rule > span:nth-child(4) {
+  background: #ffffff;
+}

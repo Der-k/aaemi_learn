@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+<rect width="800" height="600" fill="#e3f0f9"/>
+<path d="M0 600 L280 270 L440 420 L600 300 L800 480 L800 600 Z" fill="#c3e2f4"/>
+<circle cx="624" cy="150" r="42" fill="#c3e2f4"/>
+<text x="50%" y="50%" text-anchor="middle" dominant-baseline="middle" font-family="system-ui,sans-serif" font-size="42" fill="#262262">Placeholder photo: training</text>
+</svg>
